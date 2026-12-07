@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+
+  --surface-canvas: #0b0d0e;
+  --surface-panel: #121518;
+  --surface-elevated: #181c20;
+  --surface-hover: #20262c;
+
+  --border-subtle: #2a3037;
+  --border-strong: #414b56;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #a7b1bd;
+  --text-muted: #7f8b99;
+
+  --accent-emerald: #34d399;
+  --accent-emerald-dim: #10b981;
+  --accent-emerald-surface: rgba(16, 185, 129, 0.12);
+
+  --status-error: #f87171;
+  --status-error-surface: rgba(248, 113, 113, 0.12);
+  --status-warning: #fbbf24;
+  --status-warning-surface: rgba(251, 191, 36, 0.12);
+
+  accent-color: var(--accent-emerald);
+  scrollbar-color: var(--border-strong) var(--surface-canvas);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(52, 211, 153, 0.28);
+  color: var(--text-primary);
+}
+
+:where(a:any-link, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent-emerald);
+  outline-offset: 2px;
+}
+
+/* Native <dialog> modal scroll containment and backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-panel);
+  color: var(--text-primary);
+  border-radius: 0.75rem;
+  padding: 0;
+  max-width: min(34rem, calc(100dvw - 2rem));
+  width: 100%;
+}
+
+dialog::backdrop {
+  background-color: rgba(5, 7, 8, 0.76);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Accessible studio range slider */
+.studio-range {
+  --slider-track-size: 0.375rem;
+  --slider-thumb-size: 0.9375rem;
+  --slider-track-color: #363f48;
+  --slider-fill-color: var(--accent-emerald);
+  --slider-thumb-color: #f1f5f9;
+  --attr-min: 0;
+  --attr-max: 100;
+  --control-value: 0;
+  --slider-progress: calc(
+    (var(--control-value) - var(--attr-min)) /
+    max(1, (var(--attr-max) - var(--attr-min))) * 100%
+  );
+
+  appearance: none;
+  inline-size: 100%;
+  block-size: 1.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.studio-range::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--slider-fill-color) var(--slider-progress),
+    var(--slider-track-color) var(--slider-progress)
+  );
+}
+
+.studio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  border: 2px solid var(--surface-panel);
+  border-radius: 50%;
+  background: var(--slider-thumb-color);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.studio-range:hover:not(:disabled)::-webkit-slider-thumb {
+  transform: scale(1.1);
+  background: var(--accent-emerald);
+}
+
+.studio-range::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: 999px;
+  background: var(--slider-track-color);
+}
+
+.studio-range::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: 999px;
+  background: var(--slider-fill-color);
+}
+
+.studio-range::-moz-range-thumb {
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border: 2px solid var(--surface-panel);
+  border-radius: 50%;
+  background: var(--slider-thumb-color);
+}
+
+.studio-range:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
